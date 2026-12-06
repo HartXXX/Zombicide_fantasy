@@ -1,0 +1,541 @@
+{
+ "_about": "Hand table: the eleven quests of the Black Plague rulebook ('Rules and Quests', pages 38-50), paraphrased: titles, objectives and special rules as data. Where things lie on the map comes from the owner's TTS save (bag SET_Mnn); objective colours there are ignored, as every quest puts its coloured Objectives at random among the red ones, face down ('hidden'). 'locks' says which Objective colour opens a coloured door or Vault door ('all': every Objective taken). 'vaults' gives the number of random Vault artifacts in each Vault, or the cards set there. 'win' is a list of stages, in order; each stage holds conditions that must all be true.",
+ "quests": [
+  {
+   "id": "q0",
+   "bag": "SET_M00",
+   "title": "Danse Macabre",
+   "difficulty": "Easy",
+   "survivors": "4+",
+   "objectives": [
+    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
+   ],
+   "rules": [
+    "The Necromancer Zombie cards are set aside.",
+    "The green Objective is placed at random among the red ones, face down.",
+    "A Walker, a Fatty and a Runner start in the marked Zones.",
+    "Abominations on Zombie cards are read as Fatties.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "The blue door cannot be opened until the blue Objective is taken; the green door, until the green Objective is taken.",
+    "The green Spawn Zone is inactive until the green Objective is taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 38,
+   "tutorial": true,
+   "hidden": [
+    "green"
+   ],
+   "removeNecromancers": true,
+   "abominationAsFatty": true,
+   "locks": {
+    "door:blue": "blue",
+    "door:green": "green"
+   },
+   "inactiveSpawns": {
+    "green": "green"
+   },
+   "win": [
+    [
+     {
+      "kind": "escape"
+     }
+    ]
+   ],
+   "vaults": {
+    "yellow": 0
+   }
+  },
+  {
+   "id": "q1",
+   "bag": "SET_M01",
+   "title": "Big Game Hunting",
+   "difficulty": "Easy",
+   "survivors": "6+",
+   "objectives": [
+    "Kill at least one Abomination and one Necromancer.",
+    "Take all the Objectives."
+   ],
+   "rules": [
+    "The blue Objective is placed at random among the red ones, face down.",
+    "A Vault artifact, at random, in each Vault.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "Taking the blue Objective spawns a Necromancer in its Zone; if a Necromancer is already on the board, an Abomination; if both are, nothing (the experience is still earned)."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 40,
+   "hidden": [
+    "blue"
+   ],
+   "vaults": {
+    "yellow": 1,
+    "violet": 1
+   },
+   "onObjective": {
+    "blue": "necromancer"
+   },
+   "win": [
+    [
+     {
+      "kind": "kill",
+      "type": "abomination"
+     },
+     {
+      "kind": "kill",
+      "type": "necromancer"
+     },
+     {
+      "kind": "allObjectives"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "bag": "SET_M02",
+   "title": "The Black Book",
+   "difficulty": "Easy",
+   "survivors": "6+",
+   "objectives": [
+    "Take the Objective in the central building (tile 8R).",
+    "Take both Vault artifacts.",
+    "Bring a Survivor to the Red Danger Level."
+   ],
+   "rules": [
+    "The blue and green Objectives are placed at random among the red ones, face down.",
+    "A Vault artifact, at random, in each Vault.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "The green Spawn Zone is inactive until the green Objective is taken.",
+    "The blue door cannot be opened until the blue Objective is taken; the green door, until the green Objective is taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 41,
+   "hidden": [
+    "blue",
+    "green"
+   ],
+   "vaults": {
+    "yellow": 1,
+    "violet": 1
+   },
+   "locks": {
+    "door:blue": "blue",
+    "door:green": "green"
+   },
+   "inactiveSpawns": {
+    "green": "green"
+   },
+   "win": [
+    [
+     {
+      "kind": "objectiveOnTile",
+      "tile": "8R"
+     },
+     {
+      "kind": "artifacts",
+      "n": 2
+     },
+     {
+      "kind": "danger",
+      "level": "red"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q3",
+   "bag": "SET_M03",
+   "title": "The Shepherds",
+   "difficulty": "Medium",
+   "survivors": "6+",
+   "objectives": [
+    "Take all the Objectives."
+   ],
+   "rules": [
+    "The blue and green Objectives are placed at random among the red ones, face down.",
+    "A Vault artifact, at random, in each Vault.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "The blue and the green Objective are infected people: after the experience, resolve a Zombie spawn in the Objective's Zone at once."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 42,
+   "hidden": [
+    "blue",
+    "green"
+   ],
+   "vaults": {
+    "yellow": 1,
+    "violet": 1
+   },
+   "onObjective": {
+    "blue": "spawn",
+    "green": "spawn"
+   },
+   "win": [
+    [
+     {
+      "kind": "allObjectives"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q4",
+   "bag": "SET_M04",
+   "title": "Famine",
+   "difficulty": "Medium",
+   "survivors": "6",
+   "objectives": [
+    "First hold 2 Apples, 2 Salted Meat and 2 Water in the team's inventories.",
+    "Then have all the starting Survivors in the yellow Vault during an End Phase, without Zombies with them."
+   ],
+   "rules": [
+    "Played with 6 Survivors.",
+    "The blue Objective is placed at random among the red ones, face down.",
+    "A random Vault artifact in the Vault.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "Both yellow Vault doors stay shut until the blue Objective is taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 43,
+   "hidden": [
+    "blue"
+   ],
+   "vaults": {
+    "yellow": 1
+   },
+   "locks": {
+    "vault:yellow": "blue"
+   },
+   "exactSurvivors": 6,
+   "win": [
+    [
+     {
+      "kind": "food",
+      "need": {
+       "apples": 2,
+       "salted-meat": 2,
+       "water": 2
+      }
+     }
+    ],
+    [
+     {
+      "kind": "inVault",
+      "color": "yellow"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q5",
+   "bag": "SET_M05",
+   "title": "The Commandry",
+   "difficulty": "Medium",
+   "survivors": "6+",
+   "objectives": [
+    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
+   ],
+   "rules": [
+    "The blue and green Objectives are placed at random among the red ones, face down.",
+    "A Vault artifact, at random, in each Vault.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "The blue door cannot be opened until the blue Objective is taken; the green door, until the green Objective is taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 44,
+   "hidden": [
+    "blue",
+    "green"
+   ],
+   "vaults": {
+    "yellow": 1,
+    "violet": 1
+   },
+   "locks": {
+    "door:blue": "blue",
+    "door:green": "green"
+   },
+   "win": [
+    [
+     {
+      "kind": "escape"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q6",
+   "bag": "SET_M06",
+   "title": "In Caligine Abditus",
+   "difficulty": "Medium",
+   "survivors": "6+",
+   "objectives": [
+    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
+   ],
+   "rules": [
+    "The blue and green Objectives are placed at random among the red ones, face down.",
+    "Two random Vault artifacts in the yellow Vault.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "The blue door cannot be opened until the blue Objective is taken; the green door, until the green Objective is taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 45,
+   "hidden": [
+    "blue",
+    "green"
+   ],
+   "vaults": {
+    "yellow": 2,
+    "violet": 0
+   },
+   "locks": {
+    "door:blue": "blue",
+    "door:green": "green"
+   },
+   "win": [
+    [
+     {
+      "kind": "escape"
+     }
+    ]
+   ],
+   "unreachable": [
+    36
+   ]
+  },
+  {
+   "id": "q7",
+   "bag": "SET_M07",
+   "title": "Dead Trail",
+   "difficulty": "Medium",
+   "survivors": "6+",
+   "objectives": [
+    "In any order: take all the Objectives, and take both Vault artifacts.",
+    "Then every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
+   ],
+   "rules": [
+    "The blue and green Objectives are placed at random among the red ones, face down.",
+    "A Vault artifact, at random, in each Vault.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "Both violet Vault doors stay shut until the blue Objective is taken; the yellow Vault door, until the green Objective is taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 46,
+   "hidden": [
+    "blue",
+    "green"
+   ],
+   "vaults": {
+    "yellow": 1,
+    "violet": 1
+   },
+   "locks": {
+    "vault:violet": "blue",
+    "vault:yellow": "green"
+   },
+   "win": [
+    [
+     {
+      "kind": "allObjectives"
+     },
+     {
+      "kind": "artifacts",
+      "n": 2
+     }
+    ],
+    [
+     {
+      "kind": "escape"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q8",
+   "bag": "SET_M08",
+   "title": "The Evil Temple",
+   "difficulty": "Hard",
+   "survivors": "6+",
+   "objectives": [
+    "Take both Vault weapons and kill the Abomination."
+   ],
+   "rules": [
+    "The blue and green Objectives are placed at random among the red ones, face down.",
+    "The Dragon Bile and Torch cards are set aside; one Dragon Bile and one Torch go in the yellow Vault.",
+    "Two random Vault artifacts in the violet Vault.",
+    "An Abomination starts in the marked Zone.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "The violet Vault door stays shut until the blue Objective is taken; the yellow Vault door, until the green Objective is taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 47,
+   "hidden": [
+    "blue",
+    "green"
+   ],
+   "vaults": {
+    "violet": 2,
+    "yellow": [
+     "dragon-bile",
+     "torch"
+    ]
+   },
+   "setAside": [
+    "dragon-bile",
+    "torch"
+   ],
+   "locks": {
+    "vault:violet": "blue",
+    "vault:yellow": "green"
+   },
+   "win": [
+    [
+     {
+      "kind": "artifacts",
+      "n": 2
+     },
+     {
+      "kind": "kill",
+      "type": "abomination"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q9",
+   "bag": "SET_M09",
+   "title": "The Hellhole",
+   "difficulty": "Hard",
+   "survivors": "6+",
+   "objectives": [
+    "First gather every Spawn Zone on the board in the Hellhole, the marked Zone of tile 1V (see the Necromancer rules).",
+    "Then create a Dragon Fire in the Hellhole."
+   ],
+   "rules": [
+    "Each Objective gives 5 experience points to the Survivor who takes it. He also takes a Dragon Bile card from the Equipment deck (or, if none is left there, from the discard pile), and the Equipment deck is shuffled."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 48,
+   "named": {
+    "hellhole": {
+     "tile": "1V",
+     "kind": "building"
+    }
+   },
+   "onObjective": {
+    "any": "dragon-bile"
+   },
+   "win": [
+    [
+     {
+      "kind": "spawnsIn",
+      "zone": "hellhole"
+     }
+    ],
+    [
+     {
+      "kind": "dragonFireIn",
+      "zone": "hellhole"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q10",
+   "bag": "SET_M10",
+   "title": "Trial by Fire",
+   "difficulty": "Hard",
+   "survivors": "6+",
+   "objectives": [
+    "Kill the Abomination set on tile 1V."
+   ],
+   "rules": [
+    "The blue Objective is placed at random among the red ones, face down.",
+    "All the Dragon Bile cards are set aside in the violet Vault.",
+    "An Abomination starts in the marked Zone.",
+    "The north-eastern building has no door, on purpose.",
+    "Each Objective gives 5 experience points to the Survivor who takes it.",
+    "The blue Objective also gives a random Vault artifact to the Survivor who takes it.",
+    "The violet Vault door stays shut until all the Objectives are taken."
+   ],
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ],
+   "page": 49,
+   "hidden": [
+    "blue"
+   ],
+   "vaults": {
+    "violet": [
+     "dragon-bile",
+     "dragon-bile",
+     "dragon-bile",
+     "dragon-bile"
+    ]
+   },
+   "setAside": [
+    "dragon-bile"
+   ],
+   "onObjective": {
+    "blue": "artifact"
+   },
+   "locks": {
+    "vault:violet": "all"
+   },
+   "win": [
+    [
+     {
+      "kind": "kill",
+      "type": "abomination"
+     }
+    ]
+   ],
+   "unreachable": [
+    7,
+    35
+   ]
+  }
+ ]
+}

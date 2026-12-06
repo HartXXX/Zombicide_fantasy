@@ -1,0 +1,810 @@
+{
+ "_about": "Hand table: the 54 Black Plague Zombie cards, read by eye from the card faces in the owner's TTS save (deck 'Black Plague Spawn'). 'lines' are the Blue, Yellow, Orange and Red lines; null is 'Nothing in sight!'. Extra Activation cards act at Yellow, Orange and Red ('Nobody' at Blue). Necromancer! cards act at every level.",
+ "cards": {
+  "1": {
+   "kind": "spawn",
+   "lines": [
+    null,
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "walker",
+     "count": 5
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    }
+   ]
+  },
+  "2": {
+   "kind": "spawn",
+   "lines": [
+    null,
+    {
+     "type": "fatty",
+     "count": 2
+    },
+    {
+     "type": "walker",
+     "count": 5
+    },
+    {
+     "type": "walker",
+     "count": 5
+    }
+   ]
+  },
+  "3": {
+   "kind": "spawn",
+   "lines": [
+    null,
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "runner",
+     "count": 3
+    },
+    {
+     "type": "runner",
+     "count": 2
+    }
+   ]
+  },
+  "4": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    }
+   ]
+  },
+  "5": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "walker",
+     "count": 5
+    }
+   ]
+  },
+  "6": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 3
+    }
+   ]
+  },
+  "7": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    }
+   ]
+  },
+  "8": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "walker",
+     "count": 6
+    }
+   ]
+  },
+  "9": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "runner",
+     "count": 3
+    }
+   ]
+  },
+  "10": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    },
+    {
+     "type": "walker",
+     "count": 5
+    }
+   ]
+  },
+  "11": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "walker",
+     "count": 6
+    }
+   ]
+  },
+  "12": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "walker",
+     "count": 5
+    }
+   ]
+  },
+  "13": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "abomination",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 5
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    }
+   ]
+  },
+  "14": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "abomination",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 3
+    }
+   ]
+  },
+  "15": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "abomination",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 6
+    }
+   ]
+  },
+  "16": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "abomination",
+     "count": 1
+    }
+   ]
+  },
+  "17": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    },
+    {
+     "type": "runner",
+     "count": 6
+    }
+   ]
+  },
+  "18": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "walker",
+     "count": 5
+    }
+   ]
+  },
+  "19": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    }
+   ]
+  },
+  "20": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 6
+    },
+    {
+     "type": "runner",
+     "count": 2
+    }
+   ]
+  },
+  "21": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "walker",
+     "count": 8
+    }
+   ]
+  },
+  "22": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    },
+    {
+     "type": "walker",
+     "count": 7
+    }
+   ]
+  },
+  "23": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    }
+   ]
+  },
+  "24": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "walker",
+     "count": 5
+    },
+    {
+     "type": "runner",
+     "count": 3
+    }
+   ]
+  },
+  "25": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "abomination",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 5
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    }
+   ]
+  },
+  "26": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "abomination",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 3
+    }
+   ]
+  },
+  "27": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "abomination",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 6
+    }
+   ]
+  },
+  "28": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "abomination",
+     "count": 1
+    }
+   ]
+  },
+  "29": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    },
+    {
+     "type": "runner",
+     "count": 6
+    }
+   ]
+  },
+  "30": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "walker",
+     "count": 5
+    }
+   ]
+  },
+  "31": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    }
+   ]
+  },
+  "32": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 6
+    },
+    {
+     "type": "runner",
+     "count": 2
+    }
+   ]
+  },
+  "33": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "walker",
+     "count": 1
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    },
+    {
+     "type": "runner",
+     "count": 2
+    },
+    {
+     "type": "walker",
+     "count": 8
+    }
+   ]
+  },
+  "34": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 2
+    },
+    {
+     "type": "fatty",
+     "count": 2
+    },
+    {
+     "type": "walker",
+     "count": 7
+    }
+   ]
+  },
+  "35": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "runner",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "walker",
+     "count": 4
+    },
+    {
+     "type": "fatty",
+     "count": 3
+    }
+   ]
+  },
+  "36": {
+   "kind": "spawn",
+   "lines": [
+    {
+     "type": "fatty",
+     "count": 1
+    },
+    {
+     "type": "walker",
+     "count": 3
+    },
+    {
+     "type": "walker",
+     "count": 5
+    },
+    {
+     "type": "runner",
+     "count": 3
+    }
+   ]
+  },
+  "37": {
+   "kind": "extra",
+   "type": "walker"
+  },
+  "38": {
+   "kind": "extra",
+   "type": "walker"
+  },
+  "39": {
+   "kind": "extra",
+   "type": "fatty"
+  },
+  "40": {
+   "kind": "extra",
+   "type": "runner"
+  },
+  "41": {
+   "kind": "necromancer"
+  },
+  "42": {
+   "kind": "necromancer"
+  },
+  "43": {
+   "kind": "necromancer"
+  },
+  "44": {
+   "kind": "necromancer"
+  },
+  "45": {
+   "kind": "necromancer"
+  },
+  "46": {
+   "kind": "necromancer"
+  },
+  "47": {
+   "kind": "double"
+  },
+  "48": {
+   "kind": "double"
+  },
+  "49": {
+   "kind": "double"
+  },
+  "50": {
+   "kind": "double"
+  },
+  "51": {
+   "kind": "double"
+  },
+  "52": {
+   "kind": "double"
+  },
+  "53": {
+   "kind": "double"
+  },
+  "54": {
+   "kind": "double"
+  }
+ }
+}
