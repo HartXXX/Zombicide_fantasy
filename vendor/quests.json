@@ -1,0 +1,103 @@
+{
+ "quests": [
+  {
+   "id": "q0",
+   "bag": "SET_M00",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q1",
+   "bag": "SET_M01",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q2",
+   "bag": "SET_M02",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q3",
+   "bag": "SET_M03",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q4",
+   "bag": "SET_M04",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q5",
+   "bag": "SET_M05",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q6",
+   "bag": "SET_M06",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q7",
+   "bag": "SET_M07",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q8",
+   "bag": "SET_M08",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q9",
+   "bag": "SET_M09",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  },
+  {
+   "id": "q10",
+   "bag": "SET_M10",
+   "ignore": [
+    "Health Token",
+    "Tutorial: Danse Macabre",
+    "Tutorial: Danse Macabre cont."
+   ]
+  }
+ ]
+}
