@@ -8,7 +8,7 @@
    "difficulty": "Easy",
    "survivors": "4+",
    "objectives": [
-    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of his Turn if no Zombie stands there."
+    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
    ],
    "rules": [
     "The Necromancer Zombie cards are set aside.",
@@ -253,7 +253,7 @@
    "difficulty": "Medium",
    "survivors": "6+",
    "objectives": [
-    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of his Turn if no Zombie stands there."
+    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
    ],
    "rules": [
     "The blue and green Objectives are placed at random among the red ones, face down.",
@@ -294,7 +294,7 @@
    "difficulty": "Medium",
    "survivors": "6+",
    "objectives": [
-    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of his Turn if no Zombie stands there."
+    "Every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
    ],
    "rules": [
     "The blue and green Objectives are placed at random among the red ones, face down.",
@@ -339,7 +339,7 @@
    "survivors": "6+",
    "objectives": [
     "In any order: take all the Objectives, and take both Vault artifacts.",
-    "Then every Survivor escapes through the Exit Zone: a Survivor may escape at the end of his Turn if no Zombie stands there."
+    "Then every Survivor escapes through the Exit Zone: a Survivor may escape at the end of a Turn if no Zombie stands there."
    ],
    "rules": [
     "The blue and green Objectives are placed at random among the red ones, face down.",
