@@ -126,7 +126,13 @@ function survivorChoices(s: Shared, sv: Survivor): Choice[] {
           if (!seen.has(t.zone)) continue;
           if (d.id === "healing" && t.wounds > 0) out.push(c(`${n}: heal ${t.name}`, "enchant", { survivor: id, card, target: t.id }));
           if (d.id === "invisibility") out.push(c(`${n}: make ${t.name} invisible`, "enchant", { survivor: id, card, target: t.id }));
-          if (d.id === "speed" && !zombiesIn(s, t.zone)) for (const z of openNeighbours(b, s.doors, t.zone)) out.push(c(`${n}: speed ${t.name} to ${zoneName(s, z)}`, "enchant", { survivor: id, card, target: t.id, path: [z] }));
+          if (d.id === "speed" && !zombiesIn(s, t.zone))
+            for (const z of openNeighbours(b, s.doors, t.zone)) {
+              out.push(c(`${n}: speed ${t.name} to ${zoneName(s, z)}`, "enchant", { survivor: id, card, target: t.id, path: [z] }));
+              if (!zombiesIn(s, z))
+                for (const z2 of openNeighbours(b, s.doors, z))
+                  if (z2 !== t.zone) out.push(c(`${n}: speed ${t.name} to ${zoneName(s, z2)} by ${zoneName(s, z)}`, "enchant", { survivor: id, card, target: t.id, path: [z, z2] }));
+            }
         }
       }
     }

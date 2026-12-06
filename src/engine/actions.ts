@@ -419,7 +419,7 @@ function finishAttack(s: Shared, a: AttackRoll, env: Env): void {
   const hits = dice.filter((d) => Math.min(6, d + a.plus) >= a.accuracy).length;
   const misses = dice.length - hits;
   const free = a.mode === "melee" || (a.range === 0 && sv.skills.includes("point-blank"));
-  const killed = assign(s, a.zone, hits, a.damage, free ? null : a.order);
+  const killed = assign(s, a.zone, hits, a.damage, a.order, free);
   let xp = 0;
   for (const t of killed) {
     removeZombie(s, a.zone, t);
@@ -443,16 +443,19 @@ function finishAttack(s: Shared, a: AttackRoll, env: Env): void {
   if (killed.length && sv.skills.includes("hit-and-run") && sv.state === "playing") sv.free.push("hitrun");
 }
 
-/** Assign hits to the Zombies of a Zone: by the Targeting Priority Order for Ranged and Magic (p. 34), else freely. */
-export function assign(s: Shared, zone: number, hits: number, damage: number, order: ZType[] | null): ZType[] {
+/**
+ * Assign hits to the Zombies of a Zone: by the Targeting Priority Order for Ranged and Magic (p. 34); in Melee (and at
+ * Point-blank) the player divides them freely (p. 33): `order` first, then the most dangerous the hit can kill.
+ */
+export function assign(s: Shared, zone: number, hits: number, damage: number, order: ZType[], free = false): ZType[] {
   const left: Record<ZType, number> = { walker: 0, fatty: 0, runner: 0, abomination: 0, necromancer: 0 };
   for (const t of Object.keys(left) as ZType[]) left[t] = countOf(s, zone, t);
   const killed: ZType[] = [];
   const can = (t: ZType) => damage >= ZOMBIE_STATS[t].damage;
   for (let h = 0; h < hits; h++) {
     let t: ZType | undefined;
-    if (order === null) {
-      t = FREE_CHOICE.find((x) => left[x] > 0 && can(x));
+    if (free) {
+      t = [...order, ...FREE_CHOICE].find((x) => left[x] > 0 && can(x));
       if (!t) break;
     } else {
       const level = RANGED_PRIORITY.find((l) => l.some((x) => left[x] > 0));
