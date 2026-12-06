@@ -34,6 +34,7 @@ SAVE = os.environ.get("ZBP_TTS_SAVE") or os.path.join(CACHE, "zombicide-fantasy-
 DATA = os.path.join(REPO, "src", "data")
 PUBLIC = os.path.join(REPO, "public")
 
+PROBLEMS = []  # what --review draws anyway and every other run refuses
 TILE = 17.94  # a tile's width in TTS units (tiles sit 17.94 apart in the quest bags)
 
 
@@ -236,7 +237,9 @@ def compose(bag, tiledefs):
     for o in tl:
         col = round((o["x"] - xmin) / TILE)
         row = round((zmax - o["z"]) / TILE)
-        turns = round(o["rot"] / 90) % 4
+        # Counter-clockwise quarter turns of the picture: the pictures stand upside down against their tile, and
+        # TTS turns a tile clockwise as seen from above (checked against every rulebook quest map, FIELD-NOTES.md).
+        turns = (2 - round(o["rot"] / 90)) % 4
         placed.append({"side": o["nick"], "row": row, "col": col, "turns": turns})
     rows = 1 + max(p["row"] for p in placed)
     cols = 1 + max(p["col"] for p in placed)
@@ -257,21 +260,28 @@ def compose(bag, tiledefs):
         on = inside(gx, gy)
         if n.startswith("Door - "):
             # A door lies on the cell edge nearest to it.
+            # Its turn says which way it stands: turned a quarter, it closes a wall between two columns of cells.
             fx = abs(gx - round(gx))
             fy = abs(gy - round(gy))
-            if fx < fy:
+            if round(o["rot"] / 90) % 2 == 1:
                 edge = {"r": math.floor(gy), "c": round(gx) - 1, "dir": "E"}  # between (r, c) and (r, c+1)
             else:
                 edge = {"r": round(gy) - 1, "c": math.floor(gx), "dir": "S"}  # between (r, c) and (r+1, c)
             color = door_color(o["obj"])
-            things["doors"].append({**edge, "color": "neutral" if color in ("red", "open-white") else color, "open": n == "Door - Open", "off": min(fx, fy)})
+            off = fx if edge["dir"] == "E" else fy
+            if off > 0.4:
+                PROBLEMS.append(f"a door {off:.2f} cells off its wall at {edge}")
+            things["doors"].append({**edge, "color": "neutral" if color in ("red", "open-white") else color, "open": n == "Door - Open", "off": off})
         elif "Vault Door" in n:
             things["vaultDoors"].append({"r": math.floor(gy), "c": math.floor(gx), "color": "violet" if "Purple" in n else "yellow"})
         elif "Vault Room" in n:
             things["vaults"].append("violet" if "Purple" in n else "yellow")
         elif n.startswith("Zombie Spawn"):
-            if on:
-                things["spawns"].append({"r": math.floor(gy), "c": math.floor(gx), "color": SPAWN_MESH.get(o["mesh"], "?"), "x": gx, "y": gy})
+            # Spawn tokens at the edge of the board stand half off it: they mark the edge Zone they touch.
+            if -0.5 <= gx <= cols * 3 + 0.5 and -0.5 <= gy <= rows * 3 + 0.5:
+                r = min(max(math.floor(gy), 0), rows * 3 - 1)
+                c = min(max(math.floor(gx), 0), cols * 3 - 1)
+                things["spawns"].append({"r": r, "c": c, "color": SPAWN_MESH.get(o["mesh"], "?"), "x": gx, "y": gy})
         elif n == "Objective token":
             if on:
                 things["objectives"].append({"r": math.floor(gy), "c": math.floor(gx), "color": OBJECTIVE_MESH.get(o["mesh"], "?")})
@@ -284,6 +294,123 @@ def compose(bag, tiledefs):
         else:
             things["other"].append({"nick": n, "on": on})
     return {"rows": rows, "cols": cols, "tiles": sorted(placed, key=lambda p: (p["row"], p["col"])), **things}
+
+
+def turn_cell(r, c, turns):
+    """Where cell (r, c) of a tile picture lands when TTS turns the tile `turns` quarter turns. TTS turns it
+    counter-clockwise as seen from above (checked against the rulebook's quest maps, FIELD-NOTES.md)."""
+    for _ in range(turns % 4):
+        r, c = 2 - c, r
+    return r, c
+
+
+def zones(m, tdefs):
+    """The quest's Zones: a grid of zone numbers, the zones (street or building) and every edge between two zones
+    (open, wall or door)."""
+    R, C = m["rows"] * 3, m["cols"] * 3
+    key = [[None] * C for _ in range(R)]
+    tile_of = [[None] * C for _ in range(R)]
+    local = [[None] * C for _ in range(R)]
+    for ti, t in enumerate(m["tiles"]):
+        cells = tdefs[t["side"]]["cells"]
+        for r in range(3):
+            for c in range(3):
+                rr, cc = turn_cell(r, c, t["turns"])
+                gr, gc = t["row"] * 3 + rr, t["col"] * 3 + cc
+                v = cells[r][c]
+                key[gr][gc] = f"{ti}:s{r}{c}" if v == "s" else f"{ti}:{v}"
+                tile_of[gr][gc] = ti
+                local[gr][gc] = f"{r}{c}"
+    order = []
+    for r in range(R):
+        for c in range(C):
+            if key[r][c] is None:
+                raise SystemExit("a cell without a tile")
+            if key[r][c] not in order:
+                order.append(key[r][c])
+    zid = {k: i for i, k in enumerate(order)}
+    grid = [[zid[key[r][c]] for c in range(C)] for r in range(R)]
+    zl = []
+    for k in order:
+        cells = [[r, c] for r in range(R) for c in range(C) if key[r][c] == k]
+        ti = int(k.split(":")[0])
+        zl.append({"kind": "street" if ":s" in k else "building", "tile": m["tiles"][ti]["side"], "cells": cells})
+    doors = {}
+    for i, dd in enumerate(m["doors"]):
+        a = (dd["r"], dd["c"])
+        b = (dd["r"], dd["c"] + 1) if dd["dir"] == "E" else (dd["r"] + 1, dd["c"])
+        doors[(a, b)] = i
+    edges = []
+    used = set()
+    for r in range(R):
+        for c in range(C):
+            for b in ((r, c + 1), (r + 1, c)):
+                if b[0] >= R or b[1] >= C:
+                    continue
+                a = (r, c)
+                ka, kb = key[r][c], key[b[0]][b[1]]
+                if ka == kb:
+                    if (a, b) in doors:
+                        PROBLEMS.append(f"{[t['side'] for t in m['tiles']]}: a door inside a zone at {a}-{b}")
+                    continue
+                street = zl[zid[ka]]["kind"] == "street" and zl[zid[kb]]["kind"] == "street"
+                opening = False
+                if tile_of[r][c] == tile_of[b[0]][b[1]]:
+                    pair = sorted([local[r][c], local[b[0]][b[1]]])
+                    side = m["tiles"][tile_of[r][c]]["side"]
+                    opening = any(sorted(o) == pair for o in tdefs[side]["openings"])
+                if (a, b) in doors:
+                    # A door token may close a gap in a wall (a doorway); it never stands in the street.
+                    if street:
+                        PROBLEMS.append(f"{[t['side'] for t in m['tiles']]}: a door in the street at {a}-{b}")
+                    edges.append({"a": list(a), "b": list(b), "kind": "door", "door": doors[(a, b)]})
+                    used.add((a, b))
+                elif street or opening:
+                    edges.append({"a": list(a), "b": list(b), "kind": "open"})
+                else:
+                    edges.append({"a": list(a), "b": list(b), "kind": "wall"})
+    missing = [k for k in doors if k not in used]
+    if missing:
+        PROBLEMS.append(f"{[t['side'] for t in m['tiles']]}: doors off any wall: {missing}")
+    return {"grid": grid, "zones": zl, "edges": edges}
+
+
+def place(q, m):
+    """Give every token the Zone it stands in, and check what the quest's hand table names on the map."""
+    grid = m["grid"]
+    for key in ("spawns", "objectives", "exit", "start", "zombies", "vaultDoors"):
+        for t in m[key]:
+            t["zone"] = grid[t["r"]][t["c"]]
+    for t in m["objectives"]:
+        t.pop("color", None)  # every quest places its coloured Objectives at random, face down
+        t["tile"] = m["zones"][t["zone"]]["tile"]
+    for t in m["spawns"]:
+        if t["color"] == "red" or q.get("inactiveSpawns", {}).get(t["color"]):
+            continue
+        raise SystemExit(f"{q['id']}: a {t['color']} Spawn Zone the quest does not explain")
+    # Vault doors may stand in the street too (Q7 puts both violet ones there, as the rulebook map does).
+    for d in m["doors"]:
+        a = [d["r"], d["c"]]
+        b = [d["r"], d["c"] + 1] if d["dir"] == "E" else [d["r"] + 1, d["c"]]
+        d["zones"] = [grid[a[0]][a[1]], grid[b[0]][b[1]]]
+        if d["color"] != "neutral" and f"door:{d['color']}" not in q.get("locks", {}):
+            raise SystemExit(f"{q['id']}: a {d['color']} door the quest does not explain")
+    named = {}
+    for name, want in q.get("named", {}).items():
+        hits = [i for i, z in enumerate(m["zones"]) if z["tile"] == want["tile"] and z["kind"] == want["kind"]]
+        if len(hits) != 1:
+            raise SystemExit(f"{q['id']}: {name} names {len(hits)} zones")
+        named[name] = hits[0]
+    m["named"] = named
+    for stage in q["win"]:
+        for c in stage:
+            if c["kind"] == "objectiveOnTile":
+                hits = [o for o in m["objectives"] if o["tile"] == c["tile"]]
+                if len(hits) != 1:
+                    raise SystemExit(f"{q['id']}: {len(hits)} Objectives on tile {c['tile']}")
+    colors = sorted({v["color"] for v in m["vaultDoors"]})
+    if sorted(q.get("vaults", {})) != colors:
+        raise SystemExit(f"{q['id']}: Vault doors {colors} against the table's Vaults {sorted(q.get('vaults', {}))}")
 
 
 def quests(d):
@@ -301,8 +428,10 @@ def quests(d):
         del m["other"]
         for door in m["doors"]:
             del door["off"]
+        m.update(zones(m, tiledefs))
         for s in m["spawns"]:
             del s["x"], s["y"]
+        place(q, m)
         out.append({**{k: v for k, v in q.items() if k not in ("bag", "ignore")}, "map": m})
     return out
 
@@ -360,6 +489,23 @@ def review(d, out_dir):
             pic = pic.rotate(90 * t["turns"])  # TTS turns the tile counter-clockwise as seen from above
             im.paste(pic, (t["col"] * S, t["row"] * S))
         dr = ImageDraw.Draw(im)
+        for e in m["edges"]:
+            (ra, ca), (rb, cb) = e["a"], e["b"]
+            if e["kind"] == "door":
+                continue
+            if rb == ra:
+                x = cb * cs
+                line = [x, ra * cs, x, ra * cs + cs]
+            else:
+                y = rb * cs
+                line = [ca * cs, y, ca * cs + cs, y]
+            if e["kind"] == "wall":
+                dr.line(line, fill=(0, 0, 0), width=7)
+            else:
+                dr.line(line, fill=(0, 255, 255), width=1)
+        for i, z in enumerate(m["zones"]):
+            r, c = z["cells"][0]
+            dr.text((c * cs + 4, r * cs + cs - 14), f"z{i}", fill=(0, 255, 255) if z["kind"] == "street" else (255, 160, 0))
         for t in m["tiles"]:
             dr.text((t["col"] * S + 6, t["row"] * S + 6), f"{t['side']} x{t['turns']}", fill=(255, 0, 255))
         col = {"neutral": (220, 30, 30), "blue": (30, 120, 255), "green": (30, 200, 30), "violet": (170, 60, 220), "yellow": (240, 210, 0), "red": (220, 30, 30)}
@@ -381,8 +527,8 @@ def review(d, out_dir):
             dr.text((x + 4, y + 2), "SPAWN", fill=(0, 0, 0))
         for o in m["objectives"]:
             x, y = o["c"] * cs + cs - 30, o["r"] * cs + 10
-            dr.line([x, y, x + 20, y + 20], fill=col[o["color"]], width=5)
-            dr.line([x + 20, y, x, y + 20], fill=col[o["color"]], width=5)
+            dr.line([x, y, x + 20, y + 20], fill=col["red"], width=5)
+            dr.line([x + 20, y, x, y + 20], fill=col["red"], width=5)
         for e in m["exit"]:
             dr.text((e["c"] * cs + 30, e["r"] * cs + 45), "EXIT", fill=(255, 220, 0))
         for e in m["start"]:
@@ -397,8 +543,11 @@ def main():
     d = save_data()
     if "--review" in sys.argv:
         review(d, sys.argv[sys.argv.index("--review") + 1])
+        print("\n".join(PROBLEMS))
         return
     outs = outputs(d)
+    if PROBLEMS:
+        raise SystemExit("\n".join(PROBLEMS))
     check = "--check" in sys.argv
     bad = []
     for name, value in outs.items():

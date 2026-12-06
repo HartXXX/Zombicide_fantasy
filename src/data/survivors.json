@@ -1,0 +1,98 @@
+[
+ {
+  "id": "ann",
+  "name": "Ann",
+  "body": "dagger",
+  "blue": "bloodlust-melee",
+  "yellow": "plus1-action",
+  "orange": [
+   "plus1-free-magic",
+   "plus1-free-melee"
+  ],
+  "red": [
+   "plus1-free-combat",
+   "plus1-roll-combat",
+   "roll6-combat"
+  ]
+ },
+ {
+  "id": "baldric",
+  "name": "Baldric",
+  "body": "sword",
+  "blue": "spellcaster",
+  "yellow": "plus1-action",
+  "orange": [
+   "plus1-free-magic",
+   "spellbook"
+  ],
+  "red": [
+   "plus1-die-magic",
+   "plus1-free-combat",
+   "plus1-roll-melee"
+  ]
+ },
+ {
+  "id": "clovis",
+  "name": "Clovis",
+  "body": "shield",
+  "blue": "plus1-die-melee",
+  "yellow": "plus1-action",
+  "orange": [
+   "plus1-free-melee",
+   "swordmaster"
+  ],
+  "red": [
+   "plus1-free-combat",
+   "plus1-roll-combat",
+   "hit-and-run"
+  ]
+ },
+ {
+  "id": "nelly",
+  "name": "Nelly",
+  "body": "dagger",
+  "blue": "plus1-free-move",
+  "yellow": "plus1-action",
+  "orange": [
+   "bloodlust-melee",
+   "slippery"
+  ],
+  "red": [
+   "plus1-free-combat",
+   "plus1-roll-combat",
+   "hit-and-run"
+  ]
+ },
+ {
+  "id": "samson",
+  "name": "Samson",
+  "body": "shield",
+  "blue": "iron-hide",
+  "yellow": "plus1-action",
+  "orange": [
+   "plus1-die-combat",
+   "plus1-roll-melee"
+  ],
+  "red": [
+   "plus1-damage-melee",
+   "plus1-free-combat",
+   "barbarian"
+  ]
+ },
+ {
+  "id": "silas",
+  "name": "Silas",
+  "body": "sword",
+  "blue": "plus1-roll-ranged",
+  "yellow": "plus1-action",
+  "orange": [
+   "plus1-free-ranged",
+   "point-blank"
+  ],
+  "red": [
+   "plus1-die-ranged",
+   "plus1-free-combat",
+   "iron-rain"
+  ]
+ }
+]
