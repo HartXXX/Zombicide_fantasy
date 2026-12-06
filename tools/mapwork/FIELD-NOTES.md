@@ -49,7 +49,7 @@ What was learnt by looking at pictures, so the next reader does not have to find
   central building in Q6 and Q10 (no door in the save or the rulebook's maps), and Q10's north-eastern building ("no
   door on purpose").
 - 8R: the wall between rooms A and C stands a little below the cell line (about 0.46 of the tile's height); it is
-  read on the cell line.
+  read on the cell line (ZBP-4).
 - A door token may close a doorway the table reads as an opening (Q0 closes the doorway between 9R's rooms C and D).
 - Spawn tokens stand half off the board's edge: they mark the edge cell they touch.
 - Doors are oriented by their turn, not by the nearest cell line: Q10's door into the north of 9V's east building

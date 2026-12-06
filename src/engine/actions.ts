@@ -87,7 +87,7 @@ export function bloodlust(s: Shared, sv: Survivor, path: unknown): void {
     at = z;
   });
   if (zombiesIn(s, at) === 0) refuse("Bloodlust ends in a Zone containing at least one Zombie (p. 52).");
-  spend(sv, "other");
+  spend(sv, "other"); // no extra Actions for Zombies left behind: the Skill names one Action (ZBP-8)
   sv.zone = at;
   sv.free.push("bloodlust");
   log(s, `${sv.name} rushes to ${zoneName(s, at)} (Bloodlust: Melee) with a free Melee Action.`);
@@ -362,7 +362,8 @@ export function attack(s: Shared, sv: Survivor, a: AttackArgs, env: Env): void {
   }
   spend(sv, mode);
   if (mode === "ranged") for (const w of ws) if (cardDef(w).reload) sv.empty.push(w);
-  // Dice: each weapon's, Barbarian / Iron rain substitute the Zombies in the Zone (p. 52-53), +1 die Skills, the Dagger's bonus.
+  // Dice: each weapon's, Barbarian / Iron rain substitute the Zombies in the Zone for each weapon's Dice (pp. 52-53,
+  // ZBP-13), +1 die Skills, the Dagger's bonus.
   const sub = a.substitute === true && sv.skills.includes(mode === "melee" ? "barbarian" : mode === "ranged" ? "iron-rain" : "-");
   let dice = 0;
   for (const w of ws) {
@@ -408,7 +409,7 @@ function finishAttack(s: Shared, a: AttackRoll, env: Env): void {
   const sv = s.survivors.find((x) => x.id === a.survivor)!;
   let dice = a.dice;
   if (a.roll6 && sv.skills.includes("roll6-combat")) {
-    let sixes = dice.filter((d) => d === 6).length;
+    let sixes = dice.filter((d) => d === 6).length; // natural sixes, before +1 to dice roll (ZBP-12)
     while (sixes > 0) {
       const more = roll(env, sixes);
       log(s, `Roll 6: +${sixes} di${sixes > 1 ? "ce" : "e"}: ${more.join(" ")}.`);

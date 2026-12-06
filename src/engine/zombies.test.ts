@@ -201,6 +201,20 @@ describe("Necromancers (pp. 29-30)", () => {
     expect(s.spawns.length).toBe(2);
     expect(s.spawns.every((t) => t.color === "red")).toBe(true);
   });
+  it("with every Spawn token in one Zone, he still brings his own but flees as soon as he activates (p. 30)", () => {
+    let s = blank({ quest: "q1" });
+    only(s, "clovis");
+    const z = s.spawns[0].zone;
+    s.spawns.forEach((t) => (t.zone = z));
+    const n = s.spawns.length;
+    s = zombiesPhase(s, noDice, [41, 1, 1, 1, 1, 1, 1, 1]);
+    expect(count(s, z, "necromancer")).toBe(1);
+    expect(s.spawns.length).toBe(n + 1);
+    s = zombiesPhase(s, noDice, [1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(s.necromancer).toBeNull();
+    expect(count(s, z, "necromancer")).toBe(0);
+    expect(s.spawns.every((t) => t.zone === z && t.color === "red")).toBe(true);
+  });
   it("a second Necromancer card gives the one on the board an extra Activation", () => {
     let s = blank({ quest: "q1" });
     only(s, "clovis");

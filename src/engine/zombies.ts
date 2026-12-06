@@ -72,10 +72,12 @@ function runTask(s: Shared, t: Task, env: Env): void {
 
 function attack(s: Shared, types: ZType[] | null): void {
   const skip: number[] = [];
-  // A Necromancer escapes as soon as he activates on his escape Spawn Zone (p. 30).
+  // A Necromancer escapes as soon as he activates on his escape Spawn Zone (p. 30); with every Spawn token in his
+  // entry Zone there is no other, and he flees as soon as he activates ("Good ending", p. 30).
   if (s.necromancer && (!types || types.includes("necromancer"))) {
     const g = s.zombies.find((x) => x.type === "necromancer");
-    if (g && s.spawns.some((t) => t.zone === g.zone && t.zone !== s.necromancer!.entry)) {
+    const entry = s.necromancer.entry;
+    if (g && (s.spawns.some((t) => t.zone === g.zone && t.zone !== entry) || s.spawns.every((t) => t.zone === entry))) {
       escapeNecromancer(s, g.zone);
     }
   }
@@ -251,7 +253,8 @@ function move(s: Shared, types: ZType[] | null, skip: number[]): void {
     const k = steps.length;
     for (const g of groups) {
       if (k === 1 || g.type === "abomination") {
-        moves.push({ from: z, to: steps[0], type: g.type, n: g.n }); // Abominations never split (p. 24)
+        // Abominations never split (p. 24); the players' choice of way is made for them: the lowest Zone (ZBP-14).
+        moves.push({ from: z, to: steps[0], type: g.type, n: g.n });
         continue;
       }
       // Split into even groups, adding Zombies while miniatures last (p. 24).
@@ -366,7 +369,7 @@ export function necromancerAppears(s: Shared, zone: number): Task[] {
   return [{ k: "spawn", zones: [zone], index: 0, cards: 1, building: false, extra: false }];
 }
 
-/** Spawn Zones are resolved clockwise around the board's centre, from the topmost (p. 25); stacked tokens one after another. */
+/** Spawn Zones are resolved clockwise around the board's centre, from twelve o'clock (p. 25, ZBP-5); stacked tokens one after another. */
 export function sortSpawns(s: Shared): void {
   const b = board(s);
   const cr = b.rows / 2;
