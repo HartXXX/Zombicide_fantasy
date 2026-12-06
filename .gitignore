@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-engine/
+rules/
+vendor/tts/cache/
+__pycache__/
