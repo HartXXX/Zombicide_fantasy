@@ -206,7 +206,7 @@ def tiles():
             continue
         rows = [r.split() for r in t["cells"]]
         assert len(rows) == 3 and all(len(r) == 3 for r in rows), side
-        out[side] = {"cells": rows, "openings": t["openings"]}
+        out[side] = {"cells": rows, "openings": t["openings"], "walls": t.get("walls", [])}
     return out
 
 
@@ -355,10 +355,17 @@ def zones(m, tdefs):
                     continue
                 street = zl[zid[ka]]["kind"] == "street" and zl[zid[kb]]["kind"] == "street"
                 opening = False
-                if tile_of[r][c] == tile_of[b[0]][b[1]]:
+                if tile_of[r][c] != tile_of[b[0]][b[1]]:
+                    # Across a tile's edge, the half-walls of every corner room break into a doorway beside the
+                    # tile's corner, and corner cells always meet corner cells (FIELD-NOTES.md, ZBP-11).
+                    corner = all(x in "02" for x in local[r][c] + local[b[0]][b[1]])
+                    opening = corner and not street
+                else:
                     pair = sorted([local[r][c], local[b[0]][b[1]]])
                     side = m["tiles"][tile_of[r][c]]["side"]
                     opening = any(sorted(o) == pair for o in tdefs[side]["openings"])
+                    if any(sorted(w) == pair for w in tdefs[side]["walls"]):
+                        street = False  # a wall between two street cells (a railing), FIELD-NOTES.md
                 if (a, b) in doors:
                     # A door token may close a gap in a wall (a doorway); it never stands in the street.
                     if street:
@@ -408,6 +415,33 @@ def place(q, m):
                 hits = [o for o in m["objectives"] if o["tile"] == c["tile"]]
                 if len(hits) != 1:
                     raise SystemExit(f"{q['id']}: {len(hits)} Objectives on tile {c['tile']}")
+    # Every Zone must be reachable from the start with all doors open, save those the quest walls off on purpose.
+    links = {}
+    for e in m["edges"]:
+        if e["kind"] == "wall":
+            continue
+        a, b = grid[e["a"][0]][e["a"][1]], grid[e["b"][0]][e["b"][1]]
+        links.setdefault(a, set()).add(b)
+        links.setdefault(b, set()).add(a)
+    by_color = {}
+    for v in m["vaultDoors"]:
+        by_color.setdefault(v["color"], []).append(v["zone"])
+    for zs in by_color.values():
+        for a in zs:
+            for b in zs:
+                if a != b:
+                    links.setdefault(a, set()).add(b)
+    seen = {m["start"][0]["zone"]}
+    todo = list(seen)
+    while todo:
+        x = todo.pop()
+        for y in links.get(x, ()):
+            if y not in seen:
+                seen.add(y)
+                todo.append(y)
+    cut = [i for i in range(len(m["zones"])) if i not in seen]
+    if sorted(cut) != sorted(q.get("unreachable", [])):
+        PROBLEMS.append(f"{q['id']}: Zones cut off from the start: {cut}")
     colors = sorted({v["color"] for v in m["vaultDoors"]})
     if sorted(q.get("vaults", {})) != colors:
         raise SystemExit(f"{q['id']}: Vault doors {colors} against the table's Vaults {sorted(q.get('vaults', {}))}")
@@ -432,6 +466,7 @@ def quests(d):
         for s in m["spawns"]:
             del s["x"], s["y"]
         place(q, m)
+        q = {k: v for k, v in q.items() if k != "unreachable"}
         out.append({**{k: v for k, v in q.items() if k not in ("bag", "ignore")}, "map": m})
     return out
 

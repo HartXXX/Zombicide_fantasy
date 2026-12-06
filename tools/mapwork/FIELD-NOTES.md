@@ -32,6 +32,22 @@ What was learnt by looking at pictures, so the next reader does not have to find
 - `vendor/tiles.json` reads each side as a 3x3 grid of cells. Every street cell is its own Zone (the linear markings
   on these tiles fall on the cell lines; ZBP-3). Building rooms are letters; `openings` are gaps in a wall between two
   rooms.
+- Tile edges. A tile draws half a wall along its border wherever a room touches it, and that half-wall always breaks
+  into a doorway beside each corner of the tile (between about 0.09 and 0.2 of the tile's side from the corner), never
+  in the middle cell: looked at on all 140 border segments of the 18 sides. As the tiles' grids line up, a corner cell
+  always meets a corner cell, so two rooms on different tiles that meet at a corner cell share a doorway (Q2's central
+  building is four rooms on four tiles joined this way, reached only through the Vaults), and a corner room facing
+  another tile's street opens onto it. The quests close almost all of those street doorways with a door token (every
+  one but the one between 4V's north-west room and 9R's street in Q0, where the rulebook's map has none either).
+  Rooms on two tiles are two Zones (a Zone is a room, and the tiles' edges bound Zones; ZBP-11).
+- Openings inside a tile, read again edge by edge on the pictures: 2R's rooms B and D, 1R's B and C (a stone slab lies
+  in the doorway), 2V's A and B, 4R's A and B (a pipe runs through the doorway) and 9R's room B onto the street to its
+  south (steps, like room C's).
+- 9R: the area between rooms A and C, read as a room at first, is street (the D of the first table); a line of posts
+  between its middle cell and the cell below is a railing: a wall between two street Zones (`walls`).
+- A Zone no Survivor can reach from the start is refused unless the quest lists it in `unreachable`: 6R's walled
+  central building in Q6 and Q10 (no door in the save or the rulebook's maps), and Q10's north-eastern building ("no
+  door on purpose").
 - 8R: the wall between rooms A and C stands a little below the cell line (about 0.46 of the tile's height); it is
   read on the cell line.
 - A door token may close a doorway the table reads as an opening (Q0 closes the doorway between 9R's rooms C and D).

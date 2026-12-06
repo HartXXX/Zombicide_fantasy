@@ -326,6 +326,9 @@
       "kind": "escape"
      }
     ]
+   ],
+   "unreachable": [
+    36
    ]
   },
   {
@@ -528,6 +531,10 @@
       "type": "abomination"
      }
     ]
+   ],
+   "unreachable": [
+    7,
+    35
    ]
   }
  ]

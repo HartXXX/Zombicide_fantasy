@@ -21,7 +21,7 @@ function met(s: Shared, c: WinCondition): boolean {
   const named = questDef(s.quest).map.named;
   switch (c.kind) {
     case "escape":
-      return s.survivors.some((x) => x.state === "escaped") && playing(s).length === 0;
+      return s.survivors.every((x) => x.state === "escaped");
     case "allObjectives":
       return s.objectives.every((o) => o.taken);
     case "kill":
