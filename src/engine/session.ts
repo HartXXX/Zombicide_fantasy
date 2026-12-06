@@ -225,7 +225,7 @@ function run(s: Shared, c: Command, env: Env): void {
   }
   if (c.type === "discard" || c.type === "eat") {
     const sv = find(s, a.survivor);
-    if (sv.seat !== seat || sv.state !== "playing") refuse("A player discards from his own Survivors.");
+    if (sv.seat !== seat || sv.state !== "playing") refuse("A player discards only from the Survivors of the seat.");
     return c.type === "discard" ? A.discardCard(s, sv, a.card) : A.eat(s, sv, a.card);
   }
   if (!ACTIONS.has(c.type)) refuse(`Unknown command: ${c.type}.`);
@@ -234,8 +234,8 @@ function run(s: Shared, c: Command, env: Env): void {
   const sv = find(s, a.survivor);
   if (sv.seat !== seat) refuse(`${sv.name} is not this player's Survivor.`);
   if (sv.state !== "playing") refuse(`${sv.name} is out of the game.`);
-  if (sv.done) refuse(`${sv.name} has had his Turn this Round.`);
-  if (s.active && s.active !== sv.id) refuse(`${find(s, s.active).name} is taking his Turn: end it first (p. 19).`);
+  if (sv.done) refuse(`${sv.name} has had a Turn this Round.`);
+  if (s.active && s.active !== sv.id) refuse(`${find(s, s.active).name} is taking a Turn: end it first (p. 19).`);
   if (sv.found.length && c.type !== "arrange" && c.type !== "end") refuse("Place or discard the cards found first (p. 19).");
   s.active = sv.id;
   switch (c.type) {

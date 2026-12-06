@@ -149,7 +149,7 @@ export function arrange(s: Shared, sv: Survivor, layout: unknown): void {
   sv.empty = sv.empty.filter((c) => put.includes(c));
   sv.found = [];
   sv.arranging = false;
-  log(s, `${sv.name} ${free ? "places his cards" : "reorganises his inventory"}.`);
+  log(s, `${sv.name} ${free ? "places the cards found" : "reorganises the inventory"}.`);
 }
 
 /** Trade with one Survivor in the same Zone (p. 20): one Action; both lay out their cards. */
@@ -620,6 +620,6 @@ export function endTurn(s: Shared, sv: Survivor, escape: boolean): void {
   if (escape) {
     sv.state = "escaped";
     log(s, `${sv.name} escapes.`);
-  } else log(s, `${sv.name} ends his Turn.`);
+  } else log(s, `${sv.name} ends the Turn.`);
   s.active = null;
 }
