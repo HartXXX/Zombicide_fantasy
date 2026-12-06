@@ -1,7 +1,7 @@
 node_modules/
 dist/
 dist-engine/
-rules/
+/rules/
 vendor/tts/cache/
 __pycache__/
 shots/
