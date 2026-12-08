@@ -67,6 +67,8 @@ Port 5199 is often taken by another game's harness; use 5241 (or another) and pa
 
 ## Standing rules
 
+- **Every change adds a line to `CHANGELOG.md`** under Unreleased, in the same pull request: what a player would
+  notice, with the rule number where a rule changed. On release the lines move under that day's date.
 - **Never force-push.** If a branch has diverged from its remote, merge.
 - **A rules change needs a test** that names the rule (page, Skill, card or quest), and the row for it in
   `docs/rules-audit/` is updated in the same change. Recount with `tools/audit/audit_counts.py` and keep the table in
