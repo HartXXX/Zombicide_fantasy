@@ -11,6 +11,12 @@ the layouts of the owner's save, through a command layer, and a one-screen test 
 online between members are later phases; the engine is shaped for them (`src/engine/server.ts`). React + Vite +
 TypeScript; tests with vitest.
 
+## Working agreement
+
+The owner's standing rules for work on this game and the site live in the site repository:
+HartXXX/inmygoop, `docs/working-agreement.md`. Read it before starting. Where it and this file disagree, it wins.
+On the site this game is served from `public/members/zombicide-black-plague/`.
+
 The rules were read from the "Rules and Quests" book (First Edition, January 2016) linked from the owner's Tabletop
 Simulator save; the layouts, cards and Survivors from the save itself (see `docs/rules-audit/README.md`). Neither the
 save nor the book is kept in the repository: the save goes in the git-ignored `vendor/tts/cache/`, downloads in the
@@ -87,6 +93,7 @@ Port 5199 is often taken by another game's harness; use 5241 (or another) and pa
 - **No throwaway test files under `src/`**; use `tools/probes/`. No `__pycache__`, `dist`, screenshots or check
   pictures committed; never the save or a rulebook.
 - **See every change working in the browser** (`tools/browser/`), and look at the screenshots.
-- **Merging and deploying wait for the owner's word.** Open draft pull requests; merge when asked.
+- **Open a draft pull request, mark it ready, and merge it once it is green**; then release the game to the site (see the
+  working agreement).
 - Keep the players' game logs and anyone's email address out of the repository (use `@example.com`). No AI model
   names or IDs in commits, code or docs.
